@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "CERULEAN",
+  "name": "Cerulean",
+  "version": "1.0.0",
+  "description": "Open roles at luxury employers in fashion, watches, jewellery, beauty and hospitality.",
+  "tag": "Worldwide · free, no key · no distance filter",
+  "termsUrl": "https://ceruleanjobs.com/about/developers/#terms-and-attribution",
+  "countries": null,
+  "kinds": ["any"],
+  "radius": false,
+  "base": "https://ceruleanjobs.com",
+  "hosts": ["ceruleanjobs.com"],
+  "credit": {
+    "text": "Jobs by Cerulean",
+    "link": "https://ceruleanjobs.com/"
+  },
+  "postingPage": "https://ceruleanjobs.com/jobs/{id|url}/",
+  "kind": "json",
+  "search": {
+    "url": "{base}/api/search",
+    "headers": { "User-Agent": "Dossier (https://github.com/AienTech/dossier)" },
+    "params": [
+      { "name": "query", "value": "{keywords}" },
+      { "name": "country", "value": "{country}" },
+      { "name": "location", "value": "{place}", "when": "place" },
+      { "name": "limit", "value": "{size}" },
+      { "name": "offset", "value": "{offset}" }
+    ],
+    "paging": { "type": "offset", "size": 48, "total": "total", "max": 10032 },
+    "items": "results",
+    "posting": {
+      "id": "slug",
+      "title": "title",
+      "company": "brand.name",
+      "place": { "join": ["city", "region", "country"], "with": ", " },
+      "salary": { "text": "pay" },
+      "postedAt": { "path": "datePosted", "as": "iso" },
+      "url": { "path": "url", "link": true },
+      "description": { "first": ["description", "summary"] },
+      "complete": false
+    }
+  },
+  "details": { "type": "page" },
+  "test": { "keywords": "watchmaker", "country": "ch" }
+}

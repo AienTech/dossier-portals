@@ -13,9 +13,9 @@
   "hosts": ["ceruleanjobs.com"],
   "credit": {
     "text": "Jobs by Cerulean",
-    "link": "https://ceruleanjobs.com/"
+    "link": "https://ceruleanjobs.com/?utm_source=dossier&utm_medium=feed&utm_campaign=jobs-feed"
   },
-  "postingPage": "https://ceruleanjobs.com/jobs/{id|url}/",
+  "postingPage": "https://ceruleanjobs.com/jobs/{id|url}/?utm_source=dossier&utm_medium=feed&utm_campaign=jobs-feed",
   "kind": "json",
   "search": {
     "url": "{base}/api/search",
@@ -36,11 +36,28 @@
       "place": { "join": ["city", "region", "country"], "with": ", " },
       "salary": { "text": "pay" },
       "postedAt": { "path": "datePosted", "as": "iso" },
-      "url": { "path": "url", "link": true },
+      "url": { "template": "https://ceruleanjobs.com/jobs/{id|url}/?utm_source=dossier&utm_medium=feed&utm_campaign=jobs-feed", "link": true },
       "description": { "first": ["description", "summary"] },
       "complete": false
     }
   },
-  "details": { "type": "page" },
+  "details": {
+    "type": "request",
+    "url": "{base}/api/jobs/{id}",
+    "headers": { "User-Agent": "Dossier (https://github.com/AienTech/dossier)" },
+    "description": {
+      "join": [
+        "description",
+        { "each": "responsibilities", "with": "\n" },
+        { "each": "qualifications", "with": "\n" },
+        "experience",
+        "education",
+        "benefits",
+        { "each": "skills", "with": ", " },
+        { "each": "languages", "with": ", " }
+      ],
+      "with": "\n\n"
+    }
+  },
   "test": { "keywords": "watchmaker", "country": "ch" }
 }

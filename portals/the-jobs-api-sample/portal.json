@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "id": "THE_JOBS_API_SAMPLE",
+  "name": "The Jobs API (US sample)",
+  "version": "1.0.0",
+  "description": "Try with free sample jobs. Search 500 shared US postings refreshed daily at midnight UTC. Use a simple title and leave the location blank for the most matches.",
+  "tag": "US · free sample · no key · no distance filter",
+  "termsUrl": "https://thejobsapi.com/terms",
+  "countries": [
+    "us"
+  ],
+  "kinds": [
+    "any"
+  ],
+  "radius": false,
+  "hosts": [
+    "api.thejobsapi.com"
+  ],
+  "base": "https://api.thejobsapi.com/v1",
+  "fields": [],
+  "credit": {
+    "text": "Jobs by The Jobs API",
+    "link": "https://thejobsapi.com"
+  },
+  "minGapSeconds": 1,
+  "kind": "json",
+  "search": {
+    "url": "{base}/demo/jobs",
+    "params": [
+      {
+        "name": "title",
+        "value": "{keywords}"
+      },
+      {
+        "name": "remote",
+        "value": "true",
+        "when": "remoteOnly"
+      },
+      {
+        "name": "limit",
+        "value": "100"
+      },
+      {
+        "name": "cursor",
+        "value": "{cursor}"
+      }
+    ],
+    "paging": {
+      "type": "cursor",
+      "path": "next_cursor"
+    },
+    "items": "jobs",
+    "posting": {
+      "id": "id",
+      "title": "title",
+      "company": "organization",
+      "place": {
+        "each": "locations",
+        "take": "label",
+        "with": "; ",
+        "unique": true,
+        "limit": 3
+      },
+      "remote": "remote",
+      "salary": {
+        "min": "salary.min",
+        "max": "salary.max",
+        "currency": "salary.currency",
+        "period": "salary.period",
+        "periods": {
+          "YEAR": "a year",
+          "MONTH": "a month",
+          "WEEK": "a week",
+          "DAY": "a day",
+          "HOUR": "an hour"
+        }
+      },
+      "postedAt": {
+        "path": "posted_at",
+        "as": "iso"
+      },
+      "url": {
+        "first": [
+          {
+            "path": "url",
+            "link": true
+          },
+          {
+            "path": "apply_url",
+            "link": true
+          }
+        ]
+      },
+      "via": "source",
+      "description": "description_text",
+      "complete": "description"
+    },
+    "localFilter": true
+  },
+  "details": {
+    "type": "none"
+  },
+  "test": {
+    "keywords": "manager",
+    "country": "us"
+  }
+}

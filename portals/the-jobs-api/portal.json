@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "THE_JOBS_API",
+  "name": "The Jobs API",
+  "version": "1.0.0",
+  "description": "Search employer career sites and hiring systems in the US, Canada, the UK, Australia and Germany. Results include full job descriptions.",
+  "tag": "US, CA, UK, AU, DE · paid, 14-day free trial · no distance filter",
+  "termsUrl": "https://thejobsapi.com/terms",
+  "keyUrl": "https://thejobsapi.com/sign-up",
+  "countries": [
+    "au",
+    "ca",
+    "de",
+    "gb",
+    "us"
+  ],
+  "kinds": [
+    "any"
+  ],
+  "radius": false,
+  "hosts": [
+    "api.thejobsapi.com"
+  ],
+  "base": "https://api.thejobsapi.com/v1",
+  "fields": [
+    {
+      "name": "key",
+      "type": "secret",
+      "label": "API key"
+    }
+  ],
+  "quota": {
+    "period": "this billing period"
+  },
+  "credit": {
+    "text": "Jobs by The Jobs API",
+    "link": "https://thejobsapi.com"
+  },
+  "minGapSeconds": 1,
+  "maps": {
+    "window": {
+      "day": "24h",
+      "3days": "7d",
+      "week": "7d",
+      "month": "30d"
+    }
+  },
+  "kind": "json",
+  "search": {
+    "url": "{base}/jobs",
+    "headers": {
+      "Authorization": "Bearer {fields.key}"
+    },
+    "params": [
+      {
+        "name": "q",
+        "value": "{keywords}"
+      },
+      {
+        "name": "country",
+        "value": "{country|upper}"
+      },
+      {
+        "name": "city",
+        "value": "{place}",
+        "when": "place"
+      },
+      {
+        "name": "remote",
+        "value": "true",
+        "when": "remoteOnly"
+      },
+      {
+        "name": "window",
+        "value": "{postedWithin|map:window}"
+      },
+      {
+        "name": "description",
+        "value": "text"
+      },
+      {
+        "name": "limit",
+        "value": "20"
+      },
+      {
+        "name": "cursor",
+        "value": "{cursor}"
+      }
+    ],
+    "paging": {
+      "type": "cursor",
+      "path": "next_cursor"
+    },
+    "items": "jobs",
+    "posting": {
+      "id": "id",
+      "title": "title",
+      "company": "organization",
+      "place": {
+        "each": "locations",
+        "take": "label",
+        "with": "; ",
+        "unique": true,
+        "limit": 3
+      },
+      "remote": "remote",
+      "salary": {
+        "min": "salary.min",
+        "max": "salary.max",
+        "currency": "salary.currency",
+        "period": "salary.period",
+        "periods": {
+          "YEAR": "a year",
+          "MONTH": "a month",
+          "WEEK": "a week",
+          "DAY": "a day",
+          "HOUR": "an hour"
+        }
+      },
+      "postedAt": {
+        "path": "posted_at",
+        "as": "iso"
+      },
+      "url": {
+        "first": [
+          {
+            "path": "url",
+            "link": true
+          },
+          {
+            "path": "apply_url",
+            "link": true
+          }
+        ]
+      },
+      "via": "source",
+      "description": "description_text",
+      "complete": "description"
+    }
+  },
+  "details": {
+    "type": "none"
+  },
+  "test": {
+    "keywords": "developer",
+    "country": "us"
+  }
+}

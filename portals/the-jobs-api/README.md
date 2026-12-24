@@ -2,6 +2,8 @@
 
 [The Jobs API](https://thejobsapi.com) collects jobs from employer career sites and hiring systems. Dossier uses the [job search API](https://thejobsapi.com/docs/jobs) to fetch up to 20 postings per page, including full descriptions, original links and pay when the employer provides it.
 
+To try the data without a key, use the [free US sample portal](../the-jobs-api-sample/) instead. Enable only one of the two portals to avoid duplicate results.
+
 - **Terms:** [Terms of service](https://thejobsapi.com/terms). Keep the link to the original posting.
 - **Countries:** AU, CA, DE, GB, US
 - **Kinds of work:** any
